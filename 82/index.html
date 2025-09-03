@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="butterflies.css">
+    <title>jeje</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="hero">
+        <h1><span>🦋</span><br /></h1>
+        <h6>drag, zoom, and slide </h6>
+      </div>
+    </div>
+
+    <!-- 🎵 Música de fondo -->
+    <audio id="bg-music" src="musica.mp3" autoplay loop></audio>
+
+    <script type="module" src="butterflies.js"></script>
+    <script>
+      // Forzar autoplay (algunos navegadores lo bloquean si no hay interacción)
+      window.addEventListener("load", () => {
+        const music = document.getElementById("bg-music");
+        music.volume = 0.5; // volumen inicial
+        music.play().catch(() => {
+          console.log("Autoplay bloqueado por el navegador.");
+        });
+      });
+    </script>
+  </body>
+</html>
